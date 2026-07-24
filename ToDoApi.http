@@ -1,0 +1,49 @@
+@ToDoApi_HostAddress = https://localhost:7253
+
+GET {{ToDoApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+POST {{ToDoApi_HostAddress}}/todoitems
+Content-Type: application/json
+
+  {
+    "name":"walk dog",
+    "isComplete":true
+  }
+
+###
+
+GET {{ToDoApi_HostAddress}}/todoitems
+
+###
+
+@id=0
+GET {{ToDoApi_HostAddress}}/todoitems/1
+
+###
+
+PUT {{ToDoApi_HostAddress}}/todoitems/1
+Content-Type: application/json
+
+ {
+    "id": 1,
+    "name": "feed fish",
+    "isComplete": false
+  }
+
+###
+
+PATCH {{ToDoApi_HostAddress}}/todoitems/1
+Content-Type: application/json
+
+  {
+    "name": "run errands"
+  }
+
+###
+
+DELETE {{ToDoApi_HostAddress}}/todoitems/1
+
+###
